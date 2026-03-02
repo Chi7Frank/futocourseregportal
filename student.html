@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portal - FUTO</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="student-dashboard">
+    <header>
+      <div class="logo-area">
+        <div class="logo-icon">
+          <span class="material-symbols-outlined">school</span>
+        </div>
+        <div>
+          <h1 style="font-size: 14px; font-weight: 800">FUTO Portal</h1>
+          <p
+            id="user-name-small"
+            style="font-size: 10px; color: var(--text-muted)"
+          >
+            Student Dashboard
+          </p>
+        </div>
+      </div>
+      <button
+        id="logout-btn"
+        style="
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: var(--text-muted);
+        "
+      >
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </header>
+
+    <main class="container" style="padding-bottom: 150px">
+      <div class="user-info card">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 15px">
+            <img
+              src="https://picsum.photos/seed/student/100/100"
+              class="avatar"
+              alt="Avatar"
+            />
+            <div>
+              <h2 id="user-name" style="font-size: 18px; font-weight: 800">
+                Loading...
+              </h2>
+              <p
+                id="user-id-level"
+                style="font-size: 12px; color: var(--text-muted)"
+              >
+                ID: --- • Level ---
+              </p>
+              <p
+                id="user-dept"
+                style="font-size: 12px; color: var(--primary); font-weight: 600"
+              >
+                ---
+              </p>
+            </div>
+          </div>
+          <button
+            id="edit-profile-btn"
+            style="
+              background: var(--primary-light);
+              color: var(--primary);
+              border: none;
+              padding: 8px;
+              border-radius: 50%;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <span class="material-symbols-outlined" style="font-size: 20px"
+              >edit</span
+            >
+          </button>
+        </div>
+      </div>
+
+      <div class="filters card">
+        <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 12px">
+          Filter Courses
+        </h3>
+        <div class="form-group">
+          <input
+            type="text"
+            id="search-code"
+            class="form-control"
+            placeholder="Search by course code or title..."
+          />
+        </div>
+        <div class="filter-scroll">
+          <select id="filter-dept" class="filter-select">
+            <option value="all">All Depts</option>
+            <option value="CSC">CSC</option>
+            <option value="MTH">MTH</option>
+            <option value="PHY">PHY</option>
+            <option value="CHM">CHM</option>
+            <option value="GST">GST</option>
+          </select>
+          <select id="filter-level" class="filter-select">
+            <option value="all">All Levels</option>
+            <option value="100L">100 Level</option>
+            <option value="200L">200 Level</option>
+          </select>
+          <select id="filter-sem" class="filter-select">
+            <option value="all">All Semesters</option>
+            <option value="1st">1st Semester</option>
+            <option value="2nd">2nd Semester</option>
+          </select>
+        </div>
+      </div>
+
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin: 20px 0 10px 0;
+        "
+      >
+        <h3
+          style="
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+          "
+        >
+          Available Courses
+        </h3>
+      </div>
+
+      <div id="course-list" class="course-list">
+        <!-- Courses injected by JS -->
+      </div>
+    </main>
+
+    <div class="registration-footer">
+      <div class="container">
+        <div
+          id="footer-toggle"
+          class="footer-toggle"
+          role="button"
+          aria-expanded="true"
+          title="Toggle registration summary"
+        >
+          <span class="material-symbols-outlined" id="footer-toggle-icon"
+            >expand_more</span
+          >
+        </div>
+        <div class="footer-mini hidden" id="footer-mini">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              font-weight: 800;
+            "
+          >
+            <span>Total: <span id="mini-total-units">0</span>/24 U</span>
+            <span id="mini-course-count">0</span> Courses
+          </div>
+          <button
+            id="mini-submit"
+            class="btn btn-primary"
+            style="padding: 6px 10px"
+          >
+            Submit
+          </button>
+        </div>
+
+        <div
+          id="unit-warning"
+          class="hidden"
+          style="
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+          "
+        >
+          Warning: You have exceeded the 24 unit limit!
+        </div>
+        <div
+          id="selected-courses-container"
+          class="hidden"
+          style="
+            margin-bottom: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+          "
+        >
+          <p
+            style="
+              font-size: 10px;
+              font-weight: 800;
+              color: var(--text-muted);
+              text-transform: uppercase;
+              margin-bottom: 8px;
+            "
+          >
+            Selected Courses
+          </p>
+          <div
+            id="selected-courses-list"
+            style="display: flex; flex-direction: column; gap: 6px"
+          >
+            <!-- Selected courses injected by JS -->
+          </div>
+        </div>
+        <div class="summary-stats">
+          <div class="stat-item">
+            <p>Total Credits</p>
+            <p>
+              <span id="total-units">0</span> / 24
+              <span style="font-size: 12px; font-weight: 400; color: #999"
+                >Units</span
+              >
+            </p>
+          </div>
+          <div class="stat-item" style="text-align: right">
+            <p>Courses</p>
+            <p id="course-count">0</p>
+          </div>
+        </div>
+        <button id="submit-reg" class="btn btn-primary">
+          Submit Registration
+          <span class="material-symbols-outlined">send</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div
+      id="edit-profile-modal"
+      class="hidden"
+      style="
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      "
+    >
+      <div class="card" style="width: 100%; max-width: 400px; margin-bottom: 0">
+        <h3 style="margin-bottom: 20px; font-weight: 800">Edit Profile</h3>
+        <form id="edit-profile-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Student ID</label>
+            <input type="text" name="id" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Level</label>
+            <select name="level" class="form-control">
+              <option value="100L">100L</option>
+              <option value="200L">200L</option>
+              <option value="300L">300L</option>
+              <option value="400L">400L</option>
+              <option value="500L">500L</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <input
+              type="text"
+              name="department"
+              class="form-control"
+              required
+            />
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 20px">
+            <button
+              type="button"
+              id="close-modal"
+              class="btn btn-outline"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" style="flex: 1">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

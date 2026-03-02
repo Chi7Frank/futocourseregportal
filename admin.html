@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - FUTO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body id="admin-dashboard">
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">
+                <span class="material-symbols-outlined">admin_panel_settings</span>
+            </div>
+            <div>
+                <h1 style="font-size: 14px; font-weight: 800; color: var(--primary);">FUTO Admin</h1>
+                <p style="font-size: 10px; color: var(--text-muted);">Course Management</p>
+            </div>
+        </div>
+        <button id="logout-btn" style="background: none; border: none; cursor: pointer; color: var(--text-muted);">
+            <span class="material-symbols-outlined">logout</span>
+        </button>
+    </header>
+
+    <main class="container" style="padding-bottom: 100px;">
+        <section style="margin-top: 20px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                <span class="material-symbols-outlined" style="color: var(--primary);">add_circle</span>
+                <h2 id="form-title" style="font-size: 20px; font-weight: 800;">Add New Course</h2>
+            </div>
+            
+            <form id="add-course-form" class="card">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Course Code</label>
+                        <input type="text" name="code" class="form-control" placeholder="e.g. CSC 201" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Credit Units</label>
+                        <select name="units" class="form-control">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3" selected>3</option>
+                            <option value="4">4</option>
+                            <option value="6">6</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Course Title</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g. Intro to Programming" required>
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department" class="form-control">
+                        <option value="CSC">Computer Science</option>
+                        <option value="MTH">Mathematics</option>
+                        <option value="PHY">Physics</option>
+                        <option value="CHM">Chemistry</option>
+                        <option value="GST">General Studies</option>
+                    </select>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Level</label>
+                        <select name="level" class="form-control">
+                            <option value="100L">100L</option>
+                            <option value="200L" selected>200L</option>
+                            <option value="300L">300L</option>
+                            <option value="400L">400L</option>
+                            <option value="500L">500L</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Semester</label>
+                        <select name="semester" class="form-control">
+                            <option value="1st">1st Semester</option>
+                            <option value="2nd">2nd Semester</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="submit-btn" class="btn btn-primary">Create Course</button>
+            </form>
+        </section>
+
+        <section style="margin-top: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="material-symbols-outlined" style="color: var(--primary);">list_alt</span>
+                    <h2 style="font-size: 20px; font-weight: 800;">Existing Courses</h2>
+                </div>
+                <span id="total-courses-count" style="font-size: 12px; font-weight: 600; background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 20px;">0 Total</span>
+            </div>
+
+            <div id="admin-course-list">
+                <!-- Courses injected by JS -->
+            </div>
+        </section>
+        <section id="student-registrations-section" class="hidden" style="margin-top: 40px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                <span class="material-symbols-outlined" style="color: var(--primary);">group</span>
+                <h2 style="font-size: 20px; font-weight: 800;">Student Registrations</h2>
+            </div>
+            <div id="student-reg-list">
+                <!-- Students and their courses injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <nav class="admin-nav">
+        <a href="#" class="nav-item" id="nav-overview">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span>Overview</span>
+        </a>
+        <a href="#" class="nav-item active" id="nav-courses">
+            <span class="material-symbols-outlined">menu_book</span>
+            <span>Courses</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-students">
+            <span class="material-symbols-outlined">group</span>
+            <span>Students</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="material-symbols-outlined">analytics</span>
+            <span>Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="material-symbols-outlined">settings</span>
+            <span>Settings</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
